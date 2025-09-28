@@ -9,6 +9,30 @@ body{
     margin: 0;
     font-family: sans-serif;
 
+    background-color: aquamarine;
+
+}
+
+button{
+
+    border-radius: 5px;
+    border-color: blue;
+    background-color: white;
+
+}
+
+input{
+
+    border-radius: 5px;
+    border-color: blue;
+
+}
+
+select{
+
+    border-radius: 5px;
+    border-color: blue;
+
 }
 
 .header{
@@ -23,6 +47,18 @@ body{
 
 }
 
+.header button{
+
+    background: none;
+    border: none;
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+    font-style: bolder;
+    font-size: 15px;
+
+}
+
 .navBar{
 
     margin: 0;
@@ -34,5 +70,18 @@ body{
     display: flex;
     width: 50%;
     justify-content: space-between;
+
+}
+
+.Resposta{
+
+    width: 20%;
+    height: 100px;
+    background-color: rgb(33, 102, 79);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    color: white;
 
 }
