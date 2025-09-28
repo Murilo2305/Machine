@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <div class="header">
+
+        <h2>Machine</h2>
+
+        <div class="navBar">
+
+            
+            <button onclick="Mudar(1)">Converter</button>
+            <button onclick="Mudar(2)">Operações</button>
+            
+        </div>
+
+    </div>
+
+    <div id="div_convercao">
+
+        <h3>Conversora</h3>
+
+        <p>Insira um número e sua base, e ele será convertido para as demais</p><br>
+        <input id="input_numero" type="text">
+        <select id="select_base">
+
+            <option disabled selected value="">Base</option>
+            <option value="10">Decimal</option>
+            <option value="2">Binário</option>
+            <option value="8">Octal</option>
+            <option value="16">Hexadecimal</option>
+
+        </select>
+
+        <button onclick="Converter()">Converter</button>
+        <br><br>
+
+        <div id="div_resultado_convercao">
+
+
+
+        </div>
+
+    </div>
+    
+    <div style="display: none;" id="div_operacao">
+        
+        <h3>Calculadora</h3>
+        
+        <p>Selecione os dois números, suas bases, e a operação que deseja fazer</p><br>
+        
+        
+        <div class="operacoes">
+        
+        <div>
+            
+            <select id="select_base1">
+                    
+                    <option disabled selected value="">Base</option>
+                    <option value="10">Decimal</option>
+                    <option value="2">Binário</option>
+                    <option value="8">Octal</option>
+                    <option value="16">Hexadecimal</option>
+                    
+                </select>
+                
+                <input id="input_num1" type="text">
+                
+            </div>
+            
+        <select id="select_op">
+            
+            <option disabled selected value="">Operações</option>
+            <option value="1">+</option>
+            <option value="2">-</option>
+            <option value="3">/</option>
+            <option value="4">*</option>
+            
+        </select>
+        
+        <div>
+            
+            
+            <select id="select_base2">
+                
+                <option disabled selected value="">Base</option>
+                <option value="10">Decimal</option>
+                <option value="2">Binário</option>
+                <option value="8">Octal</option>
+                <option value="16">Hexadecimal</option>
+                
+            </select>
+            
+            <input id="input_num2" type="text"><br>
+            
+        </div>
+        
+    </div>
+    <br>
+    <button onclick="Calcular()" >Calcular</button><br><br>
+        
+        <div id="div_resultado_operacao">
+            
+            
+            
+        </div>
+    </div>
+
+</body>
+</html>
+
+<script>
+
+    function Converter(){
+
+        var base = select_base.value;
+        var num = (input_numero.value).toLowerCase();
+
+
+        if(base == 16){
+
+            if((num.includes('g') || num.includes('h') || num.includes('i') || num.includes('j') || num.includes('k')
+            || num.includes('l') || num.includes('m') || num.includes('n') || num.includes('o') || num.includes('p')
+            || num.includes('q') || num.includes('r') || num.includes('s') || num.includes('u') || num.includes('v')
+            || num.includes('w') || num.includes('x') || num.includes('y') || num.includes('z') || num.includes('t'))){
+
+                div_resultado_convercao.innerHTML =`
+                Input Inválido
+                `;
+
+            }else{
+
+                div_resultado_convercao.innerHTML =`
+                Decimal: ${(parseInt(num,16))}<br>
+                Binário: ${(parseInt(num,16)).toString(2)}<br>
+                Octal: ${(parseInt(num,16)).toString(8)}
+            `;
+
+            }
+
+        }else if(base == 8){
+
+            if((Number(num) == NaN || num.includes('8') || num.includes('9'))){
+
+                div_resultado_convercao.innerHTML =`
+                Input Inválido
+                `;
+            
+            }else{
+
+                div_resultado_convercao.innerHTML =`
+            Decimal: ${parseInt(num,8)}<br>
+            Binário: ${(parseInt(num,8)).toString(2)}<br>
+            Hexadecimal: ${(parseInt(num,8)).toString(16)}
+            `;
+
+            }
+
+        }else if(base == 2){
+
+            if((Number(num) == NaN || num.includes('3') || num.includes('4') || num.includes('5')
+            || num.includes('6') || num.includes('7') || num.includes('8') || num.includes('9'))){
+        
+                div_resultado_convercao.innerHTML =`
+                Input Inválido
+                `;
+        
+            }else{
+
+                div_resultado_convercao.innerHTML =`
+                Decimal: ${parseInt(num,2)}<br>
+                Octal: ${(parseInt(num,2)).toString(8)}<br>
+                Hexadecimal: ${(parseInt(num,2)).toString(16)}
+                `;
+
+            }
+        
+        }else if(base == 10){
+
+            if((Number(num) == NaN)){
+
+                div_resultado_convercao.innerHTML =`
+                Input Inválido
+                `;
+
+            }else{
+
+                div_resultado_convercao.innerHTML =`
+                Binário: ${parseInt(num,10).toString(2)}<br>
+                Octal: ${parseInt(num,10).toString(8)}<br>
+                Hexadecimal: ${parseInt(num,10).toString(16)}
+                `;
+
+            }
+
+        }else{
+
+            div_resultado_convercao.innerHTML =`
+            Input Inválido
+            `;
+
+        }
+
+    }
+
+    function Calcular(){
+
+        var num1 = input_num1.value;
+        var base1 = select_base1.value;
+        var num2 = input_num2.value;
+        var base2 = select_base2.value;
+        var op = select_op.value;
+        var resultado = 0;
+        var erro = false;
+
+        if(op == ''){
+
+            erro = true;
+
+        }
+
+        if(base1 == 16){
+
+            if((num1.includes('g') || num1.includes('h') || num1.includes('i') || num1.includes('j') || num1.includes('k')
+            || num1.includes('l') || num1.includes('m') || num1.includes('n') || num1.includes('o') || num1.includes('p')
+            || num1.includes('q') || num1.includes('r') || num1.includes('s') || num1.includes('u') || num1.includes('v')
+            || num1.includes('w') || num1.includes('x') || num1.includes('y') || num1.includes('z') || num1.includes('t'))){
+
+                erro = true;
+
+            }else{
+
+                num1 = parseInt(num1,16);
+
+            }
+
+        }else if(base1 == 8){
+
+            if((Number(num1) == NaN || num1.includes('8') || num1.includes('9'))){
+
+            erro = true;
+            
+            }else{
+
+                num1 = parseInt(num1,8);
+
+            }
+
+        }else if(base1 == 2){
+
+            if((Number(num1) == NaN || num1.includes('3') || num1.includes('4') || num1.includes('5')
+            || num1.includes('6') || num1.includes('7') || num1.includes('8') || num1.includes('9'))){
+
+            erro = true;
+        
+            }else{
+
+                num1 = parseInt(num1,2);
+
+            }
+        
+        }else if(base1 == 10){
+
+            if((Number(num1) == NaN)){
+
+                erro = true;
+
+            }else{
+
+                num1 = parseInt(num1,10);
+
+            }
+
+        }else{
+
+            erro = true;
+
+        }
+
+        if(base2 == 16){
+
+            if((num2.includes('g') || num2.includes('h') || num2.includes('i') || num2.includes('j') || num2.includes('k')
+            || num2.includes('l') || num2.includes('m') || num2.includes('n') || num2.includes('o') || num2.includes('p')
+            || num2.includes('q') || num2.includes('r') || num2.includes('s') || num2.includes('u') || num2.includes('v')
+            || num2.includes('w') || num2.includes('x') || num2.includes('y') || num2.includes('z') || num2.includes('t'))){
+
+                erro = true;
+
+            }else{
+
+                num2 = parseInt(num2,16);
+
+            }
+
+        }else if(base2 == 8){
+
+            if((Number(num2) == NaN || num2.includes('8') || num2.includes('9'))){
+
+                erro = true;
+            
+            }else{
+
+                num2 = parseInt(num2,8);
+
+            }
+
+        }else if(base2 == 2){
+
+            if((Number(num2) == NaN || num2.includes('3') || num2.includes('4') || num2.includes('5')
+            || num2.includes('6') || num2.includes('7') || num2.includes('8') || num2.includes('9'))){
+
+                erro = true;
+        
+            }else{
+
+                num2 = parseInt(num2,2);
+
+            }
+        
+        }else if(base2 == 10){
+
+            if((Number(num2) == NaN)){
+
+                erro = true;
+
+            }else{
+
+                num2 = parseInt(num2,10);
+
+            }
+
+        }else{
+
+            erro = true;
+
+        }
+
+        if(op == 1){
+
+            resultado = Number(num1) + Number(num2);
+
+        }else if(op == 2){
+
+            resultado = Number(num1) - Number(num2);
+
+        }else if(op == 3){
+
+            resultado = Number(num1) / Number(num2);
+
+        }else if(op == 4){
+
+            resultado = Number(num1) * Number(num2);
+
+        }
+
+        if(erro == false){
+            
+            div_resultado_operacao.innerHTML=`
+            O resultado:<br>
+            em Decimal é: ${resultado}<br>
+            em Binário é: ${resultado.toString(2)}<br>
+            em Octal é: ${resultado.toString(8)}<br>
+            em Hexadecimal é: ${resultado.toString(16)}  
+            `;
+            
+        }else{
+
+            div_resultado_operacao.innerHTML =`
+            Input Inválido
+            `;
+
+        }
+    }
+
+    function Mudar(x){
+
+        if(x == 1){
+
+            div_operacao.style.display = 'none';
+            div_convercao.style.display = '';
+
+        }else if( x == 2){
+
+            div_convercao.style.display = 'none';
+            div_operacao.style.display = '';
+
+        }
+
+    }
+
+</script>

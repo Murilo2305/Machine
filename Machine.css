@@ -1,0 +1,38 @@
+*{
+
+    box-sizing: border-box;
+
+}
+
+body{
+
+    margin: 0;
+    font-family: sans-serif;
+
+}
+
+.header{
+
+    background-color: gray;
+    display: flex;
+    height: 100px;
+    width: 100%;
+    flex-direction: column;
+    align-items: space-evenly;
+    justify-content: center;
+
+}
+
+.navBar{
+
+    margin: 0;
+
+}
+
+.operacoes{
+
+    display: flex;
+    width: 50%;
+    justify-content: space-between;
+
+}
